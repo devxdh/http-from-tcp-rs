@@ -9,7 +9,10 @@ struct Worker {
 }
 
 impl Worker {
-    fn new(id: usize, receiver: Arc<Mutex<mpsc::Receiver<Job>>>) -> Worker {
+    fn new(
+        id: usize,
+        receiver: Arc<Mutex<mpsc::Receiver<Job>>>,
+    ) -> Worker {
         let thread = thread::spawn(move || {
             loop {
                 let message = receiver.lock().unwrap().recv();
@@ -68,8 +71,10 @@ impl ThreadPool {
         }
     }
 
-    pub fn execute<F>(&self, f: F)
-    where
+    pub fn execute<F>(
+        &self,
+        f: F,
+    ) where
         F: FnOnce() + Send + 'static,
     {
         let job = Box::new(f);
